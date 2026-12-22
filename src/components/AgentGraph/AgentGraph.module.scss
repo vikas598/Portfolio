@@ -29,7 +29,7 @@
 
   @include lg {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -153,14 +153,54 @@
   &:hover { border-color: $text; }
 }
 
+// Once a choice is made, only the chosen button is filled.
+.graph:not([data-decision="waiting"]) {
+  .approve,
+  .reject {
+    border-color: $muted;
+    background: transparent;
+    color: $text;
+
+    &:hover { border-color: $accent; }
+
+    &[aria-pressed="true"] {
+      border-color: $accent;
+      background: $accent;
+      color: $bg;
+    }
+  }
+}
+
 .status {
-  max-width: none;
   margin-top: $space-5;
-  padding-top: $space-3;
+  padding-top: $space-4;
   border-top: $rule solid $line;
 }
 
-.disclaimer { @include label; }
+.heading {
+  @include display(clamp(1.25rem, 2.4vw, 1.75rem));
+  line-height: 1.2;
+  margin-bottom: $space-4;
+}
+
+.points {
+  display: grid;
+  gap: $space-3 $space-6;
+  margin-bottom: $space-5;
+
+  @include lg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  li {
+    max-width: $measure;
+    padding-left: $space-4;
+    border-left: 2px solid $accent;
+  }
+}
+
+.disclaimer {
+  @include label;
+  margin-top: $space-3;
+}
 
 // One light-up sequence on load. Base styles above are the finished state,
 // so reduced motion (and no animation support) shows the path already lit.

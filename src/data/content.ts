@@ -56,22 +56,41 @@ export const hero = {
   secondary: "See projects",
 };
 
-/** The hero diagram: an illustration of human-in-the-loop, not a live system. */
+/** The hero diagram: the visitor is the human in the loop and decides on the candidate. */
 export const graph = {
-  title: "An agent asks before it changes anything",
-  request: "Delete customers who haven't ordered in a year",
-  note: "Illustration of how AutoInsight handles a risky write. Nothing runs here.",
+  title: "You're the human in the loop",
+  request: "Hire Vikas Chaturvedi",
+  note: "Just for the page: your choice isn't sent or saved.",
   steps: [
-    { id: "question", label: "Question", note: "Plain English" },
-    { id: "supervisor", label: "Supervisor", note: "Routes the request" },
-    { id: "agent", label: "Agent", note: "Writes the SQL" },
-    { id: "safety", label: "Safety check", note: "Scored as risky" },
-    { id: "approval", label: "Approval", note: "Waiting for you" },
-    { id: "answer", label: "Answer", note: "Result and audit log" },
+    { id: "request", label: "Request", note: "Hire me" },
+    { id: "projects", label: "Projects", note: "3 with live demos" },
+    { id: "skills", label: "Skills", note: "GenAI, backend, frontend" },
+    { id: "approval", label: "Your call", note: "Waiting for you" },
+    { id: "answer", label: "Outcome", note: "Depends on you" },
   ] satisfies GraphStep[],
-  approved: "Approved by you. The change is applied and the decision is logged.",
-  rejected: "Rejected by you. Nothing changes and the decision is logged.",
-  waiting: "Paused. A person has to decide before this runs.",
+  waiting: "Paused. This one needs your decision.",
+  approved: {
+    label: "Approved",
+    next: "Let's talk",
+    heading: "Good call. Here's what you get.",
+    points: [
+      "One person for the agent, the backend behind it and the interface people use.",
+      "Guardrails and human approval, already built into my LangChain Docs RAG and AutoInsight projects.",
+      "People skills: I led placement work for 700+ students and spoke directly with HR teams at 80+ companies.",
+      "Flexibility: remote, on-site or relocation.",
+    ],
+  },
+  rejected: {
+    label: "Rejected",
+    next: "You can still change it",
+    heading: "Fair. Here's what you'd be missing.",
+    points: [
+      "A builder with three AI apps you can open and try today.",
+      "A teammate who uses AI heavily and makes sure they understand everything it does.",
+      "Someone from the four-person team that took 1st rank in the Smart India Hackathon 2026 internal round.",
+      "Someone who wants a new problem to solve every day.",
+    ],
+  },
 };
 
 export const featured = {
