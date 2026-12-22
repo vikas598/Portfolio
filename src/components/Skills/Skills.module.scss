@@ -1,0 +1,42 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.grid {
+  display: grid;
+  column-gap: $space-7;
+
+  @include md { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include lg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.group {
+  border-top: $rule solid $line;
+  padding-block: $space-4 $space-6;
+
+  h3 {
+    font-family: $font-display;
+    font-stretch: 112%;
+    font-size: 1.25rem;
+    margin-bottom: $space-4;
+    color: $accent;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  li {
+    border: $rule solid $line;
+    border-radius: $radius;
+    padding: $space-1 $space-3;
+    font-size: 0.9375rem;
+  }
+}
+
+// GenAI is the positioning: it reads first and larger.
+.group:first-child li {
+  border-color: $muted;
+  font-size: 1rem;
+}

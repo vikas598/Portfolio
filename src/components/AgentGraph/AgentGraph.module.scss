@@ -1,0 +1,193 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.graph {
+  margin-top: $space-6;
+  border: $rule solid $line;
+  background: $surface;
+  border-radius: $radius;
+  padding: $space-5 $space-4 $space-4;
+
+  @include lg { padding: $space-5 $space-5 $space-4; }
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $space-2 $space-5;
+  margin-bottom: $space-5;
+}
+
+.title { font-weight: 600; }
+.request { @include label; }
+
+.path {
+  display: flex;
+  flex-direction: column;
+
+  @include lg {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+// Nodes sit on a track; each connector runs from the previous node into this one.
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  padding-left: $space-6;
+  padding-bottom: $space-4;
+
+  &::before { // connector
+    content: "";
+    position: absolute;
+    left: 0.4375rem;
+    top: -$space-4;
+    height: $space-4 + 0.75rem;
+    width: 2px;
+    background: $accent;
+  }
+
+  &::after { // node marker, above the connectors
+    z-index: 1;
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.3125rem;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid $accent;
+    border-radius: $radius;
+    background: $accent;
+  }
+
+  &:first-child::before { display: none; }
+  &:last-child { padding-bottom: 0; }
+
+  @include lg {
+    padding: $space-6 $space-3 0 0;
+
+    &::before {
+      left: -100%;
+      top: 0.4375rem;
+      width: 100%;
+      height: 2px;
+    }
+
+    &::after { top: 0; }
+  }
+}
+
+.node {
+  font-family: $font-display;
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.note { @include label; }
+
+.step[data-step="approval"] {
+  &::after { border-color: $wait; background: $wait; }
+  .node, .note { color: $wait; }
+}
+
+.step[data-step="answer"] {
+  &::before { background: $line; }
+  &::after { border-color: $line; background: $surface; }
+  .node, .note { color: $muted; }
+}
+
+.graph[data-decision="approved"],
+.graph[data-decision="rejected"] {
+  .step[data-step="approval"] {
+    &::after { border-color: $accent; background: $accent; }
+    .node, .note { color: $text; }
+  }
+}
+
+.graph[data-decision="approved"] .step[data-step="answer"] {
+  &::before { background: $accent; }
+  &::after { border-color: $accent; background: $accent; }
+  .node { color: $accent; }
+}
+
+.graph[data-decision="rejected"] .step[data-step="answer"] {
+  &::after { border-color: $text; }
+  .node { color: $text; }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-3;
+}
+
+.approve,
+.reject {
+  min-height: 2.75rem;
+  padding-inline: $space-4;
+  border: $rule solid $muted;
+  border-radius: $radius;
+  background: transparent;
+  color: $text;
+  font: 600 0.9375rem/1 $font-body;
+  cursor: pointer;
+  transition: border-color $speed, background-color $speed;
+
+  &:hover { border-color: $accent; }
+}
+
+.approve {
+  border-color: $wait;
+  background: $wait;
+  color: $bg;
+
+  &:hover { border-color: $text; }
+}
+
+.status {
+  max-width: none;
+  margin-top: $space-5;
+  padding-top: $space-3;
+  border-top: $rule solid $line;
+}
+
+.disclaimer { @include label; }
+
+// One light-up sequence on load. Base styles above are the finished state,
+// so reduced motion (and no animation support) shows the path already lit.
+@media (prefers-reduced-motion: no-preference) {
+  .step::before,
+  .step::after,
+  .node,
+  .note,
+  .controls {
+    animation: light $step ease-out backwards;
+    animation-delay: calc(var(--i) * #{$step} + 200ms);
+  }
+
+  .controls { animation-name: appear; }
+}
+
+@keyframes light {
+  from { opacity: 0.18; }
+  to { opacity: 1; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// Without JavaScript the buttons cannot work, so they are not offered.
+@media (scripting: none) {
+  .controls { display: none; }
+}

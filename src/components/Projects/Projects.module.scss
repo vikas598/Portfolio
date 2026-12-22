@@ -1,0 +1,124 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.type { @include label; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.featured { padding-bottom: $space-8; }
+
+.featuredHead {
+  display: grid;
+  gap: $space-5;
+  padding-top: $space-5;
+  border-top: 2px solid $accent;
+
+  @include lg {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.featuredName {
+  @include display(clamp(2.25rem, 8vw, 5.5rem));
+  margin-block: $space-2 $space-3;
+}
+
+.featuredLine {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.facts {
+  display: grid;
+  margin-block: $space-6;
+  border-block: $rule solid $line;
+
+  @include md { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: $space-3;
+    padding-block: $space-4;
+
+    & + li { border-top: $rule solid $line; }
+
+    @include md {
+      & + li {
+        border-top: 0;
+        border-left: $rule solid $line;
+        padding-left: $space-5;
+      }
+    }
+  }
+
+  strong {
+    @include display(2.75rem);
+    color: $accent;
+  }
+
+  span { color: $muted; }
+}
+
+.featuredBody {
+  display: grid;
+  gap: $space-7;
+
+  @include lg { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+
+.details {
+  display: grid;
+  align-content: start;
+  gap: $space-5;
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: $space-1;
+  }
+
+  p { color: $muted; }
+}
+
+.stack {
+  @include label;
+  margin-top: $space-6;
+  max-width: none;
+}
+
+.project {
+  display: grid;
+  gap: $space-5;
+  padding-block: $space-7;
+  border-top: $rule solid $line;
+
+  @include lg {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: $space-7;
+  }
+
+  h3 {
+    @include display(clamp(1.5rem, 3vw, 2.25rem));
+    margin-block: $space-2 $space-5;
+  }
+}
+
+.projectHead { align-self: start; }
+
+.oneLine {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  margin-bottom: $space-5;
+}
+
+.more {
+  max-width: none;
+  border-top: $rule solid $line;
+  padding-top: $space-4;
+}

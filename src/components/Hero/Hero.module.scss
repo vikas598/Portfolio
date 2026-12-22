@@ -1,0 +1,58 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.hero { padding-block: $space-6 $space-7; }
+
+.label { @include label; }
+
+.name {
+  @include display(clamp(2.75rem, 13.2vw, 5rem));
+  margin-block: $space-3 $space-5;
+  text-wrap: wrap;
+
+  span { display: block; }
+
+  // One line across the frame on wide screens
+  @include lg {
+    font-size: min(8.8vw, 8rem);
+    white-space: nowrap;
+
+    span { display: inline; }
+  }
+}
+
+.intro {
+  display: grid;
+  gap: $space-5;
+  padding-top: $space-5;
+  border-top: $rule solid $line;
+
+  @include lg {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: $space-7;
+  }
+}
+
+.statement {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.35;
+  max-width: 32ch;
+}
+
+.availability {
+  margin-top: $space-3;
+  color: $muted;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-5;
+  margin-top: $space-2;
+}

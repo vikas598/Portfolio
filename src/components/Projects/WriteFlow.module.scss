@@ -1,0 +1,73 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.flow {
+  border: $rule solid $line;
+  border-radius: $radius;
+  background: $surface;
+  padding: $space-4;
+  align-self: start;
+
+  @include md { padding: $space-5; }
+
+  figcaption {
+    @include label;
+    margin-bottom: $space-4;
+  }
+
+  // Tree connectors: an elbow per item, the trunk stops at the last child.
+  ul ul { margin-left: $space-3; }
+
+  ul ul > li {
+    position: relative;
+    padding-left: $space-4;
+    padding-top: $space-3;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-left: $rule solid $accent;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: $space-3 + 1.125rem;
+      width: $space-4;
+      border-top: $rule solid $accent;
+    }
+
+    &:last-child::before {
+      bottom: auto;
+      height: $space-3 + 1.125rem;
+    }
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+}
+
+.edge { @include label; }
+
+.node {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: $space-1 $space-3;
+  border: $rule solid $muted;
+  border-radius: $radius;
+  background: $bg;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+
+  &[data-tone="end"] { border-color: $accent; }
+  &[data-tone="wait"] { border-color: $wait; color: $wait; }
+}

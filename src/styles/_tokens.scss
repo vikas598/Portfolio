@@ -1,0 +1,37 @@
+// Single source of visual values. Compile-time Sass variables; components never use literals.
+$bg: #0d1214;
+$surface: #141b1e;
+$line: #2a363b;
+$text: #e6edef;
+$muted: #9aa9af;
+$accent: #5ccfe6;
+$accent-hover: #8adcee;
+$wait: #f2a65a; // only the "awaiting approval" state
+
+$font-display: var(--font-display), "Arial Black", sans-serif;
+$font-body: var(--font-body), system-ui, sans-serif;
+$font-mono: var(--font-mono), ui-monospace, monospace;
+
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4.5rem;
+$space-9: 6rem;
+
+$radius: 2px;
+$rule: 1px;
+$control: 3rem; // 48px touch target
+$measure: 66ch;
+$page-max: 80rem;
+$gutter: clamp(1rem, 4vw, 3rem);
+$nav-height: 3.5rem;
+
+$bp-md: 48rem;
+$bp-lg: 64rem;
+
+$speed: 150ms;
+$step: 420ms; // one hop of the hero graph

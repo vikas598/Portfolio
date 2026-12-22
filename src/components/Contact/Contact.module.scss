@@ -1,0 +1,38 @@
+@use "tokens" as *;
+@use "mixins" as *;
+
+.contact { background: $surface; }
+
+.heading {
+  @include display(clamp(2.25rem, 7vw, 5rem));
+  max-width: 14ch;
+  margin-bottom: $space-5;
+}
+
+.text {
+  font-size: 1.25rem;
+  color: $muted;
+  margin-bottom: $space-6;
+}
+
+.address {
+  font-family: $font-mono;
+  font-size: clamp(0.9375rem, 3.6vw, 1.5rem);
+  overflow-wrap: anywhere;
+  margin-bottom: $space-4;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-5;
+  margin-top: $space-7;
+  padding-top: $space-4;
+  border-top: $rule solid $line;
+}
